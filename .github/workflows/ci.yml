@@ -1,0 +1,10 @@
+name: TaskFlow CI
+on: [push]
+jobs:
+  verification:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verifier le projet TaskFlow
+        shell: powershell
+        run: powershell -ExecutionPolicy Bypass -File .\tests\check-project.ps1
